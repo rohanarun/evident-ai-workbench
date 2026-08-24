@@ -1,0 +1,752 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "productVersion": "0.1.0",
+    "backendRelease": "v0.4.0",
+    "backendCommit": "4ff94afc860109e683c56c3acffedb8a6c233e03",
+    "backendSourceSnapshotSha256": "df03dff119034858ec0a25b1171226ff3539d015318c15b5a2359eab49118dcf",
+    "generatedAt": "2026-08-24T00:00:00.000Z",
+    "generator": "managed-oss-cloud/scripts/generate-product-repositories.mjs"
+  },
+  "product": {
+    "slug": "evident-ai-workbench",
+    "command": "evident-ai-workbench",
+    "mcpPrefix": "evident_ai_workbench",
+    "environmentPrefix": "EVIDENT_AI_WORKBENCH",
+    "name": "Evident AI Workbench",
+    "tagline": "Versioned prompts, source-bound runs, governed agents, and durable AI result evidence.",
+    "repository": "https://github.com/rohanarun/evident-ai-workbench",
+    "license": "MIT",
+    "accent": "#73d2ff",
+    "accentDark": "#246e91"
+  },
+  "module": {
+    "id": "assistant",
+    "category": "AI workspace",
+    "description": "A model-neutral workbench for attached evidence, immutable prompts, reviewed cited results, and allowlisted proposal-only agents.",
+    "minimumHostedPlan": "fleet",
+    "resourceClass": "accelerated",
+    "recordTypes": [
+      "collection",
+      "source-attachment",
+      "prompt-version",
+      "premium-ai-request-audit",
+      "ai-result",
+      "agent",
+      "premium-command-receipt"
+    ],
+    "aiCapabilities": [
+      "run attached evidence-bound prompt",
+      "review cited model result",
+      "propose allowlisted agent actions"
+    ]
+  },
+  "backend": {
+    "defaultUrl": "https://cloud.getsupers.com",
+    "workspaceEndpoint": "/api/suite/workspace",
+    "actionEndpointPattern": "/api/suite/modules/assistant/actions/{actionId}",
+    "authentication": "Bearer API token",
+    "databaseBoundary": "All shared database access and tenant isolation remain behind the managed-oss-cloud API."
+  },
+  "cleanRoom": {
+    "statement": "Original clean-room implementation of the ai workspace software category, designed and written independently.",
+    "sourceBoundary": "Public category behavior informed requirements; implementation and product identity are original."
+  },
+  "actions": [
+    {
+      "id": "collection-create",
+      "moduleId": "assistant",
+      "title": "Create evidence collection",
+      "description": "Create a scoped collection for prompt and model runs.",
+      "operation": "command",
+      "requiredFields": [
+        "name",
+        "purpose",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name",
+          "purpose",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Collection name.",
+            "maxLength": 160
+          },
+          "purpose": {
+            "type": "string",
+            "description": "Allowed evidence purpose.",
+            "maxLength": 2000
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_collection_create",
+      "cliExample": "supersuite action assistant collection-create '<json-input>'",
+      "risk": "low",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_collection_create",
+      "productMcpToolName": "evident_ai_workbench_collection_create",
+      "productCliExample": "evident-ai-workbench action collection-create '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "name": "Sample name",
+        "purpose": "Sample purpose",
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "source-attach",
+      "moduleId": "assistant",
+      "title": "Attach checksum evidence",
+      "description": "Attach a tenant-owned record to a collection without copying its raw private payload.",
+      "operation": "command",
+      "requiredFields": [
+        "collectionId",
+        "recordId",
+        "citationLabel",
+        "contentHash",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "collectionId",
+          "recordId",
+          "citationLabel",
+          "contentHash",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "collectionId": {
+            "type": "string",
+            "description": "Collection ID.",
+            "format": "uuid"
+          },
+          "recordId": {
+            "type": "string",
+            "description": "Tenant-owned source record ID.",
+            "format": "uuid"
+          },
+          "citationLabel": {
+            "type": "string",
+            "description": "Human-readable citation label.",
+            "maxLength": 240
+          },
+          "contentHash": {
+            "type": "string",
+            "description": "Exact source SHA-256 hash.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_source_attach",
+      "cliExample": "supersuite action assistant source-attach '<json-input>'",
+      "risk": "medium",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_source_attach",
+      "productMcpToolName": "evident_ai_workbench_source_attach",
+      "productCliExample": "evident-ai-workbench action source-attach '{\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"recordId\":\"00000000-0000-4000-8000-000000000001\",\"citationLabel\":\"Sample citation label\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "collectionId": "00000000-0000-4000-8000-000000000001",
+        "recordId": "00000000-0000-4000-8000-000000000001",
+        "citationLabel": "Sample citation label",
+        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "prompt-version-create",
+      "moduleId": "assistant",
+      "title": "Create immutable prompt version",
+      "description": "Freeze system instruction and input/output contracts as content-addressed policy.",
+      "operation": "command",
+      "requiredFields": [
+        "name",
+        "systemInstruction",
+        "inputContract",
+        "outputContract",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name",
+          "systemInstruction",
+          "inputContract",
+          "outputContract",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Prompt name.",
+            "maxLength": 160
+          },
+          "systemInstruction": {
+            "type": "string",
+            "description": "System instruction.",
+            "maxLength": 20000
+          },
+          "inputContract": {
+            "type": "object",
+            "description": "Bounded JSON input contract."
+          },
+          "outputContract": {
+            "type": "object",
+            "description": "Bounded JSON output contract requiring evidence."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_prompt_version_create",
+      "cliExample": "supersuite action assistant prompt-version-create '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_prompt_version_create",
+      "productMcpToolName": "evident_ai_workbench_prompt_version_create",
+      "productCliExample": "evident-ai-workbench action prompt-version-create '{\"name\":\"Sample name\",\"systemInstruction\":\"Sample system instruction\",\"inputContract\":{},\"outputContract\":{},\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "name": "Sample name",
+        "systemInstruction": "Sample system instruction",
+        "inputContract": {},
+        "outputContract": {},
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "run-preview",
+      "moduleId": "assistant",
+      "title": "Preview grounded model run",
+      "description": "Validate prompt, collection, evidence, host model policy, and review requirements without invoking a model; modelId is only an optional exact assertion.",
+      "operation": "read",
+      "requiredFields": [
+        "promptVersionId",
+        "collectionId",
+        "evidenceIds",
+        "goal"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "promptVersionId",
+          "collectionId",
+          "evidenceIds",
+          "goal"
+        ],
+        "properties": {
+          "promptVersionId": {
+            "type": "string",
+            "description": "Prompt version ID.",
+            "format": "uuid"
+          },
+          "collectionId": {
+            "type": "string",
+            "description": "Evidence collection ID.",
+            "format": "uuid"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "description": "Tenant-owned record IDs that ground the requested output.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200
+          },
+          "modelId": {
+            "type": "string",
+            "description": "Optional exact assertion of the host-configured model policy. Omit it to use the trusted host policy; it never selects a caller-controlled model or carries a secret.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "goal": {
+            "type": "string",
+            "description": "Run goal.",
+            "maxLength": 4000
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "read",
+      "mcpToolName": "assistant_run_preview",
+      "cliExample": "supersuite action assistant run-preview '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": false,
+      "backendMcpToolName": "assistant_run_preview",
+      "productMcpToolName": "evident_ai_workbench_run_preview",
+      "productCliExample": "evident-ai-workbench action run-preview '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"goal\":\"Sample goal\"}'",
+      "exampleInput": {
+        "promptVersionId": "00000000-0000-4000-8000-000000000001",
+        "collectionId": "00000000-0000-4000-8000-000000000001",
+        "evidenceIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "goal": "Sample goal"
+      }
+    },
+    {
+      "id": "run-execute",
+      "moduleId": "assistant",
+      "title": "Authorize grounded model run",
+      "description": "Queue an exact previewed run under the host-configured model policy; modelId is only an optional exact assertion and no output is invented by the control plane.",
+      "operation": "ai",
+      "requiredFields": [
+        "promptVersionId",
+        "collectionId",
+        "evidenceIds",
+        "goal",
+        "previewHash",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "promptVersionId",
+          "collectionId",
+          "evidenceIds",
+          "goal",
+          "previewHash",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "promptVersionId": {
+            "type": "string",
+            "description": "Prompt version ID.",
+            "format": "uuid"
+          },
+          "collectionId": {
+            "type": "string",
+            "description": "Evidence collection ID.",
+            "format": "uuid"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "description": "Tenant-owned record IDs that ground the requested output.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200
+          },
+          "modelId": {
+            "type": "string",
+            "description": "Optional exact assertion of the host-configured model policy. Omit it to use the trusted host policy; it never selects a caller-controlled model or carries a secret.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "goal": {
+            "type": "string",
+            "description": "Run goal.",
+            "maxLength": 4000
+          },
+          "previewHash": {
+            "type": "string",
+            "description": "Exact preview SHA-256 hash.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "ai",
+      "mcpToolName": "assistant_run_execute",
+      "cliExample": "supersuite action assistant run-execute '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "model",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_run_execute",
+      "productMcpToolName": "evident_ai_workbench_run_execute",
+      "productCliExample": "evident-ai-workbench action run-execute '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"goal\":\"Sample goal\",\"previewHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "promptVersionId": "00000000-0000-4000-8000-000000000001",
+        "collectionId": "00000000-0000-4000-8000-000000000001",
+        "evidenceIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "goal": "Sample goal",
+        "previewHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "result-record",
+      "moduleId": "assistant",
+      "title": "Record reviewed cited result",
+      "description": "Store claim-level cited output only with model, prompt, confidence, and human review provenance.",
+      "operation": "command",
+      "requiredFields": [
+        "runId",
+        "output",
+        "confidence",
+        "evidenceIds",
+        "review",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "runId",
+          "output",
+          "confidence",
+          "evidenceIds",
+          "review",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Queued run ID.",
+            "format": "uuid"
+          },
+          "output": {
+            "type": "object",
+            "description": "{summary, claims:[{text,evidenceIds}]} with no unsupported claim."
+          },
+          "confidence": {
+            "type": "integer",
+            "description": "Whole confidence percentage.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "evidenceIds": {
+            "type": "array",
+            "description": "Tenant-owned record IDs that ground the requested output.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200
+          },
+          "review": {
+            "type": "object",
+            "description": "{status:'approved'|'rejected', reviewedBy, reviewedAt, notes}."
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_result_record",
+      "cliExample": "supersuite action assistant result-record '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "model",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_result_record",
+      "productMcpToolName": "evident_ai_workbench_result_record",
+      "productCliExample": "evident-ai-workbench action result-record '{\"runId\":\"00000000-0000-4000-8000-000000000001\",\"output\":{},\"confidence\":0,\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"review\":{},\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "runId": "00000000-0000-4000-8000-000000000001",
+        "output": {},
+        "confidence": 0,
+        "evidenceIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "review": {},
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "agent-draft",
+      "moduleId": "assistant",
+      "title": "Draft constrained agent",
+      "description": "Create an inert agent version with an immutable prompt and action allowlist.",
+      "operation": "command",
+      "requiredFields": [
+        "name",
+        "purpose",
+        "promptVersionId",
+        "allowedActions",
+        "maximumSteps",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "name",
+          "purpose",
+          "promptVersionId",
+          "allowedActions",
+          "maximumSteps",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Agent name.",
+            "maxLength": 160
+          },
+          "purpose": {
+            "type": "string",
+            "description": "Narrow agent purpose.",
+            "maxLength": 2000
+          },
+          "promptVersionId": {
+            "type": "string",
+            "description": "Prompt version ID.",
+            "format": "uuid"
+          },
+          "allowedActions": {
+            "type": "array",
+            "description": "Exact premium MCP action names the agent may propose.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200
+          },
+          "maximumSteps": {
+            "type": "integer",
+            "description": "Maximum proposed steps.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_agent_draft",
+      "cliExample": "supersuite action assistant agent-draft '<json-input>'",
+      "risk": "high",
+      "destructive": false,
+      "externalEffect": "none",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_agent_draft",
+      "productMcpToolName": "evident_ai_workbench_agent_draft",
+      "productCliExample": "evident-ai-workbench action agent-draft '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"allowedActions\":[\"Sample allowed actions\"],\"maximumSteps\":1,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "name": "Sample name",
+        "purpose": "Sample purpose",
+        "promptVersionId": "00000000-0000-4000-8000-000000000001",
+        "allowedActions": [
+          "Sample allowed actions"
+        ],
+        "maximumSteps": 1,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "agent-approve",
+      "moduleId": "assistant",
+      "title": "Approve exact agent version",
+      "description": "Approve only the exact inert agent content hash after explicit human review.",
+      "operation": "command",
+      "requiredFields": [
+        "agentId",
+        "contentHash",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "agentId",
+          "contentHash",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent ID.",
+            "format": "uuid"
+          },
+          "contentHash": {
+            "type": "string",
+            "description": "Exact agent SHA-256 hash.",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "write",
+      "mcpToolName": "assistant_agent_approve",
+      "cliExample": "supersuite action assistant agent-approve '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "model",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_agent_approve",
+      "productMcpToolName": "evident_ai_workbench_agent_approve",
+      "productCliExample": "evident-ai-workbench action agent-approve '{\"agentId\":\"00000000-0000-4000-8000-000000000001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "agentId": "00000000-0000-4000-8000-000000000001",
+        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    },
+    {
+      "id": "agent-execute",
+      "moduleId": "assistant",
+      "title": "Authorize constrained agent run",
+      "description": "Queue an approved agent under the host-configured model policy; modelId is only an optional exact assertion, and the agent cannot execute mutations autonomously.",
+      "operation": "ai",
+      "requiredFields": [
+        "agentId",
+        "goal",
+        "evidenceIds",
+        "dryRun",
+        "idempotencyKey"
+      ],
+      "engine": "premium",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "agentId",
+          "goal",
+          "evidenceIds",
+          "dryRun",
+          "idempotencyKey"
+        ],
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Approved agent ID.",
+            "format": "uuid"
+          },
+          "goal": {
+            "type": "string",
+            "description": "Run goal.",
+            "maxLength": 4000
+          },
+          "evidenceIds": {
+            "type": "array",
+            "description": "Tenant-owned record IDs that ground the requested output.",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 200
+          },
+          "modelId": {
+            "type": "string",
+            "description": "Optional exact assertion of the host-configured model policy. Omit it to use the trusted host policy; it never selects a caller-controlled model or carries a secret.",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "approval": {
+            "type": "object",
+            "description": "Explicit single-use human approval: {approved:true, approvedBy, approvedAt, decisionId, reason}. decisionId must uniquely identify this exact reviewed decision."
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "When true, validate and return a receipt without applying the mutation or external effect."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "A retry-safe key unique to this logical mutation.",
+            "pattern": "^[A-Za-z0-9._:-]{16,200}$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "requiredScope": "ai",
+      "mcpToolName": "assistant_agent_execute",
+      "cliExample": "supersuite action assistant agent-execute '<json-input>'",
+      "risk": "critical",
+      "destructive": false,
+      "externalEffect": "model",
+      "idempotent": true,
+      "backendMcpToolName": "assistant_agent_execute",
+      "productMcpToolName": "evident_ai_workbench_agent_execute",
+      "productCliExample": "evident-ai-workbench action agent-execute '{\"agentId\":\"00000000-0000-4000-8000-000000000001\",\"goal\":\"Sample goal\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "exampleInput": {
+        "agentId": "00000000-0000-4000-8000-000000000001",
+        "goal": "Sample goal",
+        "evidenceIds": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "dryRun": false,
+        "idempotencyKey": "generated.sample-key-0001"
+      }
+    }
+  ]
+}
