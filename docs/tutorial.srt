@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,250
+Explore the workbench overview and assistant workspace interface.
+
+2
+00:00:02,250 --> 00:00:05,500
+Establish a connection to the workspace backend.
+
+3
+00:00:05,500 --> 00:00:08,000
+Fill in the collection name, purpose, and idempotency key.
+
+4
+00:00:08,000 --> 00:00:10,375
+Execute the command to generate the evidence collection record.
+
+5
+00:00:10,375 --> 00:00:17,000
+View and verify the created evidence collection record in Records.

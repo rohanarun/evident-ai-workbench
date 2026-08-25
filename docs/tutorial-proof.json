@@ -1,0 +1,169 @@
+{
+  "schema": "managed-oss-functional-tutorial.v1",
+  "product": {
+    "slug": "evident-ai-workbench",
+    "name": "Evident AI Workbench",
+    "moduleId": "assistant",
+    "version": "0.3.1",
+    "manifestSha256": "6a623cbe5e681e76d0ada14818394e27319f5200ccea13900c2bb48aea5c591f"
+  },
+  "backend": {
+    "release": "v0.4.4",
+    "commit": "148abce99b91d8b9fdc8aa41c3f0eba283796db4"
+  },
+  "testedAt": "2026-08-25T21:54:09.892Z",
+  "browser": {
+    "engine": "Chromium",
+    "version": "151.0.7922.174",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "functionalProof": {
+    "action": {
+      "id": "collection-create",
+      "title": "Create evidence collection",
+      "httpStatus": 200
+    },
+    "record": {
+      "id": "1d3f06a5-21e1-4799-ace8-bb91800809e6",
+      "recordType": "collection",
+      "title": "Evident AI Workbench tutorial workspace",
+      "state": "active"
+    },
+    "detail": {
+      "httpStatus": 200,
+      "matched": true
+    },
+    "assertions": [
+      "browser-authenticated-real-backend",
+      "guided-form-submitted",
+      "action-http-200",
+      "durable-record-returned",
+      "record-detail-http-200",
+      "exact-record-reopened-in-ui"
+    ]
+  },
+  "timeline": [
+    {
+      "stepId": "overview",
+      "observedLabel": "Meet Evident AI Workbench",
+      "observedFact": "Open the real Evident AI Workbench workspace and identify its core workflow.",
+      "startMs": 0,
+      "endMs": 2250
+    },
+    {
+      "stepId": "connect",
+      "observedLabel": "Connect the workspace",
+      "observedFact": "Authenticate this browser to the isolated shared backend and load durable records.",
+      "startMs": 2250,
+      "endMs": 5500
+    },
+    {
+      "stepId": "configure",
+      "observedLabel": "Create evidence collection",
+      "observedFact": "Complete the guided, contract-validated form for the product's primary workflow.",
+      "startMs": 5500,
+      "endMs": 8000
+    },
+    {
+      "stepId": "execute",
+      "observedLabel": "Run the real workflow",
+      "observedFact": "Submit the action to the shared backend and require a successful durable result.",
+      "startMs": 8000,
+      "endMs": 10375
+    },
+    {
+      "stepId": "inspect",
+      "observedLabel": "Inspect the saved record",
+      "observedFact": "Search the product record view and reopen the exact record returned by the workflow.",
+      "startMs": 10375,
+      "endMs": 17000
+    }
+  ],
+  "explanation": {
+    "title": "Creating an Evidence Collection in Evident AI Workbench",
+    "summary": "Learn how to connect your workspace, configure and execute an evidence collection workflow, and verify the resulting durable record in Evident AI Workbench.",
+    "cues": [
+      {
+        "stepId": "overview",
+        "startMs": 0,
+        "endMs": 2250,
+        "label": "Meet Evident AI Workbench",
+        "subtitle": "Explore the workbench overview and assistant workspace interface."
+      },
+      {
+        "stepId": "connect",
+        "startMs": 2250,
+        "endMs": 5500,
+        "label": "Connect the workspace",
+        "subtitle": "Establish a connection to the workspace backend."
+      },
+      {
+        "stepId": "configure",
+        "startMs": 5500,
+        "endMs": 8000,
+        "label": "Configure evidence collection",
+        "subtitle": "Fill in the collection name, purpose, and idempotency key."
+      },
+      {
+        "stepId": "execute",
+        "startMs": 8000,
+        "endMs": 10375,
+        "label": "Run the workflow",
+        "subtitle": "Execute the command to generate the evidence collection record."
+      },
+      {
+        "stepId": "inspect",
+        "startMs": 10375,
+        "endMs": 17000,
+        "label": "Inspect the saved record",
+        "subtitle": "View and verify the created evidence collection record in Records."
+      }
+    ],
+    "generation": {
+      "provider": "OpenRouter",
+      "model": "google/gemini-3.7-flash",
+      "requestedModel": "google/gemini-3.7-flash",
+      "responseModel": "google/gemini-3.7-flash",
+      "responseId": "gen-1787694844-FhJyWXLnfE4V7nynxDOd",
+      "responseCreatedAt": "2026-08-25T21:54:04.000Z",
+      "input": {
+        "rawVideoSha256": "221470b6cdcf26163c359cff50bdb36904d432ca9b505932ed64a79b22bdf62d",
+        "workflowFactsSha256": "c567964335b55ca8c9653395ce9f6ef4f453dd35e08400940032ec99f2d2a413"
+      },
+      "usage": {
+        "promptTokens": 1569,
+        "completionTokens": 822,
+        "totalTokens": 2391
+      }
+    }
+  },
+  "video": {
+    "raw": {
+      "sha256": "221470b6cdcf26163c359cff50bdb36904d432ca9b505932ed64a79b22bdf62d",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 17,
+      "sizeBytes": 319037
+    },
+    "final": {
+      "file": "docs/tutorial.mp4",
+      "sha256": "7ae42cd059b32759f66766ddb34af21f40dc9d7d2c3e4c3655fdc2e37d3b8905",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "durationSeconds": 17,
+      "sizeBytes": 333568
+    },
+    "subtitles": {
+      "file": "docs/tutorial.srt",
+      "sha256": "034c1be214636a43f2923dd1d512dc5b555c9c52f8a3e1e651b08d024528b482",
+      "format": "SubRip"
+    },
+    "overlaysBurnedIn": true,
+    "silent": true
+  }
+}
