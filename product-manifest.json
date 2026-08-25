@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "release": {
-    "productVersion": "0.1.0",
-    "backendRelease": "v0.4.0",
-    "backendCommit": "4ff94afc860109e683c56c3acffedb8a6c233e03",
-    "backendSourceSnapshotSha256": "df03dff119034858ec0a25b1171226ff3539d015318c15b5a2359eab49118dcf",
+    "productVersion": "0.2.0",
+    "backendRelease": "v0.4.2",
+    "backendCommit": "20c4a704c77cbbbff1da995e1d91b937625a8aa4",
+    "backendSourceSnapshotSha256": "d0b7b1079d4924eb7369c788a979a707d45bb63470290e6ac33ee5662d78f69f",
     "generatedAt": "2026-08-24T00:00:00.000Z",
     "generator": "managed-oss-cloud/scripts/generate-product-repositories.mjs"
   },
@@ -51,6 +51,168 @@
   "cleanRoom": {
     "statement": "Original clean-room implementation of the ai workspace software category, designed and written independently.",
     "sourceBoundary": "Public category behavior informed requirements; implementation and product identity are original."
+  },
+  "experience": {
+    "releaseBoundary": "Complete for every typed action declared by this product manifest; it does not claim feature parity with unrelated third-party products.",
+    "headline": "Versioned prompts",
+    "primaryActionId": "collection-create",
+    "quickActionIds": [
+      "collection-create",
+      "source-attach",
+      "prompt-version-create",
+      "run-preview"
+    ],
+    "navigation": [
+      "Overview",
+      "Records",
+      "Workflows",
+      "AI assistance",
+      "Settings"
+    ],
+    "workflowGroups": [
+      {
+        "name": "Create and capture",
+        "actionIds": [
+          "collection-create",
+          "source-attach",
+          "prompt-version-create",
+          "result-record",
+          "agent-draft"
+        ]
+      },
+      {
+        "name": "Review and approve",
+        "actionIds": [
+          "run-preview",
+          "agent-approve"
+        ]
+      },
+      {
+        "name": "AI assistance",
+        "actionIds": [
+          "run-execute",
+          "agent-execute"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "label": "Typed actions",
+        "value": 9
+      },
+      {
+        "label": "Record types",
+        "value": 7
+      },
+      {
+        "label": "AI workflows",
+        "value": 2
+      },
+      {
+        "label": "Review gates",
+        "value": 2
+      }
+    ],
+    "sampleRecords": [
+      {
+        "id": "demo-assistant-01",
+        "moduleId": "assistant",
+        "recordType": "collection",
+        "title": "Collection Launch",
+        "state": "active",
+        "createdAt": "2026-08-18T13:30:00.000Z",
+        "updatedAt": "2026-08-25T13:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "verified",
+          "nextStep": "Create evidence collection"
+        }
+      },
+      {
+        "id": "demo-assistant-02",
+        "moduleId": "assistant",
+        "recordType": "source-attachment",
+        "title": "Source Attachment Operations",
+        "state": "in review",
+        "createdAt": "2026-08-19T13:30:00.000Z",
+        "updatedAt": "2026-08-25T12:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "current",
+          "nextStep": "Attach checksum evidence"
+        }
+      },
+      {
+        "id": "demo-assistant-03",
+        "moduleId": "assistant",
+        "recordType": "prompt-version",
+        "title": "Prompt Version Evidence",
+        "state": "ready",
+        "createdAt": "2026-08-20T13:30:00.000Z",
+        "updatedAt": "2026-08-25T11:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "current",
+          "nextStep": "Create immutable prompt version"
+        }
+      },
+      {
+        "id": "demo-assistant-04",
+        "moduleId": "assistant",
+        "recordType": "premium-ai-request-audit",
+        "title": "Premium Ai Request Audit Review",
+        "state": "scheduled",
+        "createdAt": "2026-08-21T13:30:00.000Z",
+        "updatedAt": "2026-08-25T10:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "verified",
+          "nextStep": "Preview grounded model run"
+        }
+      },
+      {
+        "id": "demo-assistant-05",
+        "moduleId": "assistant",
+        "recordType": "ai-result",
+        "title": "Ai Result Pilot",
+        "state": "draft",
+        "createdAt": "2026-08-22T13:30:00.000Z",
+        "updatedAt": "2026-08-25T09:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "current",
+          "nextStep": "Authorize grounded model run"
+        }
+      },
+      {
+        "id": "demo-assistant-06",
+        "moduleId": "assistant",
+        "recordType": "agent",
+        "title": "Agent Archive",
+        "state": "complete",
+        "createdAt": "2026-08-23T13:30:00.000Z",
+        "updatedAt": "2026-08-25T08:15:00.000Z",
+        "data": {
+          "owner": "Product",
+          "evidenceStatus": "current",
+          "nextStep": "Record reviewed cited result"
+        }
+      },
+      {
+        "id": "demo-assistant-07",
+        "moduleId": "assistant",
+        "recordType": "premium-command-receipt",
+        "title": "Premium Command Receipt Launch",
+        "state": "active",
+        "createdAt": "2026-08-24T13:30:00.000Z",
+        "updatedAt": "2026-08-25T07:15:00.000Z",
+        "data": {
+          "owner": "Operations",
+          "evidenceStatus": "verified",
+          "nextStep": "Draft constrained agent"
+        }
+      }
+    ]
   },
   "actions": [
     {
@@ -100,11 +262,11 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_collection_create",
       "productMcpToolName": "evident_ai_workbench_collection_create",
-      "productCliExample": "evident-ai-workbench action collection-create '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action collection-create '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "name": "Sample name",
         "purpose": "Sample purpose",
-        "idempotencyKey": "generated.sample-key-0001"
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -168,13 +330,13 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_source_attach",
       "productMcpToolName": "evident_ai_workbench_source_attach",
-      "productCliExample": "evident-ai-workbench action source-attach '{\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"recordId\":\"00000000-0000-4000-8000-000000000001\",\"citationLabel\":\"Sample citation label\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action source-attach '{\"collectionId\":\"00000000-0000-4000-8000-000000000000\",\"recordId\":\"00000000-0000-4000-8000-000000000000\",\"citationLabel\":\"Sample citation label\",\"contentHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "collectionId": "00000000-0000-4000-8000-000000000001",
-        "recordId": "00000000-0000-4000-8000-000000000001",
+        "collectionId": "00000000-0000-4000-8000-000000000000",
+        "recordId": "00000000-0000-4000-8000-000000000000",
         "citationLabel": "Sample citation label",
-        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "idempotencyKey": "generated.sample-key-0001"
+        "contentHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -236,13 +398,13 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_prompt_version_create",
       "productMcpToolName": "evident_ai_workbench_prompt_version_create",
-      "productCliExample": "evident-ai-workbench action prompt-version-create '{\"name\":\"Sample name\",\"systemInstruction\":\"Sample system instruction\",\"inputContract\":{},\"outputContract\":{},\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action prompt-version-create '{\"name\":\"Sample name\",\"systemInstruction\":\"Sample system instruction\",\"inputContract\":{},\"outputContract\":{},\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "name": "Sample name",
         "systemInstruction": "Sample system instruction",
         "inputContract": {},
         "outputContract": {},
-        "idempotencyKey": "generated.sample-key-0001"
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -309,12 +471,12 @@
       "idempotent": false,
       "backendMcpToolName": "assistant_run_preview",
       "productMcpToolName": "evident_ai_workbench_run_preview",
-      "productCliExample": "evident-ai-workbench action run-preview '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"goal\":\"Sample goal\"}'",
+      "productCliExample": "evident-ai-workbench action run-preview '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000000\",\"collectionId\":\"00000000-0000-4000-8000-000000000000\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000000\"],\"goal\":\"Sample goal\"}'",
       "exampleInput": {
-        "promptVersionId": "00000000-0000-4000-8000-000000000001",
-        "collectionId": "00000000-0000-4000-8000-000000000001",
+        "promptVersionId": "00000000-0000-4000-8000-000000000000",
+        "collectionId": "00000000-0000-4000-8000-000000000000",
         "evidenceIds": [
-          "00000000-0000-4000-8000-000000000001"
+          "00000000-0000-4000-8000-000000000000"
         ],
         "goal": "Sample goal"
       }
@@ -407,17 +569,17 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_run_execute",
       "productMcpToolName": "evident_ai_workbench_run_execute",
-      "productCliExample": "evident-ai-workbench action run-execute '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"collectionId\":\"00000000-0000-4000-8000-000000000001\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"goal\":\"Sample goal\",\"previewHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action run-execute '{\"promptVersionId\":\"00000000-0000-4000-8000-000000000000\",\"collectionId\":\"00000000-0000-4000-8000-000000000000\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000000\"],\"goal\":\"Sample goal\",\"previewHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "promptVersionId": "00000000-0000-4000-8000-000000000001",
-        "collectionId": "00000000-0000-4000-8000-000000000001",
+        "promptVersionId": "00000000-0000-4000-8000-000000000000",
+        "collectionId": "00000000-0000-4000-8000-000000000000",
         "evidenceIds": [
-          "00000000-0000-4000-8000-000000000001"
+          "00000000-0000-4000-8000-000000000000"
         ],
         "goal": "Sample goal",
-        "previewHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "previewHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -501,17 +663,17 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_result_record",
       "productMcpToolName": "evident_ai_workbench_result_record",
-      "productCliExample": "evident-ai-workbench action result-record '{\"runId\":\"00000000-0000-4000-8000-000000000001\",\"output\":{},\"confidence\":0,\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"review\":{},\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action result-record '{\"runId\":\"00000000-0000-4000-8000-000000000000\",\"output\":{},\"confidence\":1,\"evidenceIds\":[\"00000000-0000-4000-8000-000000000000\"],\"review\":{},\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "runId": "00000000-0000-4000-8000-000000000001",
+        "runId": "00000000-0000-4000-8000-000000000000",
         "output": {},
-        "confidence": 0,
+        "confidence": 1,
         "evidenceIds": [
-          "00000000-0000-4000-8000-000000000001"
+          "00000000-0000-4000-8000-000000000000"
         ],
         "review": {},
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -586,16 +748,16 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_agent_draft",
       "productMcpToolName": "evident_ai_workbench_agent_draft",
-      "productCliExample": "evident-ai-workbench action agent-draft '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"promptVersionId\":\"00000000-0000-4000-8000-000000000001\",\"allowedActions\":[\"Sample allowed actions\"],\"maximumSteps\":1,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action agent-draft '{\"name\":\"Sample name\",\"purpose\":\"Sample purpose\",\"promptVersionId\":\"00000000-0000-4000-8000-000000000000\",\"allowedActions\":[\"Sample allowed actions\"],\"maximumSteps\":1,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
         "name": "Sample name",
         "purpose": "Sample purpose",
-        "promptVersionId": "00000000-0000-4000-8000-000000000001",
+        "promptVersionId": "00000000-0000-4000-8000-000000000000",
         "allowedActions": [
           "Sample allowed actions"
         ],
         "maximumSteps": 1,
-        "idempotencyKey": "generated.sample-key-0001"
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -655,12 +817,12 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_agent_approve",
       "productMcpToolName": "evident_ai_workbench_agent_approve",
-      "productCliExample": "evident-ai-workbench action agent-approve '{\"agentId\":\"00000000-0000-4000-8000-000000000001\",\"contentHash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action agent-approve '{\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"contentHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "agentId": "00000000-0000-4000-8000-000000000001",
-        "contentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "agentId": "00000000-0000-4000-8000-000000000000",
+        "contentHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     },
     {
@@ -737,15 +899,15 @@
       "idempotent": true,
       "backendMcpToolName": "assistant_agent_execute",
       "productMcpToolName": "evident_ai_workbench_agent_execute",
-      "productCliExample": "evident-ai-workbench action agent-execute '{\"agentId\":\"00000000-0000-4000-8000-000000000001\",\"goal\":\"Sample goal\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000001\"],\"dryRun\":false,\"idempotencyKey\":\"generated.sample-key-0001\"}'",
+      "productCliExample": "evident-ai-workbench action agent-execute '{\"agentId\":\"00000000-0000-4000-8000-000000000000\",\"goal\":\"Sample goal\",\"evidenceIds\":[\"00000000-0000-4000-8000-000000000000\"],\"dryRun\":true,\"idempotencyKey\":\"request.sample-0001\"}'",
       "exampleInput": {
-        "agentId": "00000000-0000-4000-8000-000000000001",
+        "agentId": "00000000-0000-4000-8000-000000000000",
         "goal": "Sample goal",
         "evidenceIds": [
-          "00000000-0000-4000-8000-000000000001"
+          "00000000-0000-4000-8000-000000000000"
         ],
-        "dryRun": false,
-        "idempotencyKey": "generated.sample-key-0001"
+        "dryRun": true,
+        "idempotencyKey": "request.sample-0001"
       }
     }
   ]
