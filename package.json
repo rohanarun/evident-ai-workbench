@@ -1,6 +1,6 @@
 {
   "name": "@managed-oss/evident-ai-workbench",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Versioned prompts, source-bound runs, governed agents, and durable AI result evidence.",
   "type": "module",
   "license": "MIT",
